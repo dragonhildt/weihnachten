@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>Weihnachten für Papa</title>
+<meta name="claude:search" content="Eine persönliche Weihnachtsseite mit Schneefall. Man tippt ein Geschenk an, es öffnet sich, dahinter stehen ein kurzer Brief und Gutscheine zum Einlösen, persönlich für Papa. Dunkler Winterhimmel mit goldenen Akzenten. Ähnlich einer digitalen Weihnachtskarte mit Gutscheinheft.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: eine schmale Spalte. Erst ein Geschenk als Tür, dahinter Brief und Gutscheinheft. */
+:root {
+  --night: #0f1a2a;
+  --night-2: #172740;
+  --snow: #eef3f8;
+  --mute: #9fb2c8;
+  --gold: #f2b84b;
+  --ribbon: #d9443f;
+  --line: #2b4563;
+  --display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--night);
+  background-image: radial-gradient(120% 60% at 50% 0%, var(--night-2), var(--night) 70%);
+  background-attachment: fixed;
+  color: var(--snow);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  overflow-x: hidden;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.wrap { position: relative; z-index: 1; max-width: 34rem; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+
+/* Geschenk-Tür */
+.gate { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .75rem; padding-block: 2rem; transition: opacity .6s ease; }
+.gate.leave { opacity: 0; }
+.gate h1 { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+.gift { position: relative; width: min(62vw, 240px); aspect-ratio: 1; font-size: min(6.2vw, 24px); background: none; border: 0; padding: 0; margin: 2.75rem auto 1.25rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.glow { position: absolute; inset: -45%; background: radial-gradient(circle, rgba(242,184,75,.6), transparent 62%); opacity: 0; transform: scale(.4); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.box { position: absolute; left: 8%; right: 8%; bottom: 4%; height: 58%; background: var(--ribbon); border-radius: 3px; box-shadow: inset 0 -1.2em 0 rgba(0,0,0,.14); }
+.box::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1.6em; transform: translateX(-50%); background: var(--gold); }
+.lid { position: absolute; left: 3%; right: 3%; bottom: 62%; height: 2em; background: var(--ribbon); border-radius: 3px; box-shadow: inset 0 -.5em 0 rgba(0,0,0,.14); transform-origin: 20% 100%; transition: transform .8s cubic-bezier(.3,1.4,.5,1), opacity .5s ease .35s; }
+.lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1.6em; transform: translateX(-50%); background: var(--gold); }
+.bow { position: absolute; left: 50%; bottom: 100%; width: 0; height: 0; }
+.bow::before, .bow::after { content: ""; position: absolute; bottom: -.3em; width: 3.2em; height: 2.2em; border: .55em solid var(--gold); border-radius: 50%; }
+.bow::before { right: -.1em; transform: rotate(-18deg); }
+.bow::after { left: -.1em; transform: rotate(18deg); }
+.gift:not(.open) .lid { animation: nudge 3.2s ease-in-out 1.2s infinite; }
+@keyframes nudge { 0%, 88%, 100% { transform: none; } 92% { transform: translateY(-.35em) rotate(-2deg); } 96% { transform: translateY(0) rotate(1.5deg); } }
+.gift.open .lid { transform: translate(-.8em, -2.4em) rotate(-16deg); opacity: 0; }
+.gift.open .glow { opacity: 1; transform: scale(1); }
+.hint { color: var(--mute); font-size: .95rem; }
+
+/* Inhalt hinter dem Geschenk */
+.reveal { padding-block: 3.5rem 4rem; display: flex; flex-direction: column; gap: 2.25rem; }
+.reveal.in > * { animation: rise .7s ease both; }
+.reveal.in > *:nth-child(2) { animation-delay: .12s; }
+.reveal.in > *:nth-child(3) { animation-delay: .24s; }
+.reveal.in > *:nth-child(4) { animation-delay: .36s; }
+.reveal.in > *:nth-child(5) { animation-delay: .48s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.title { display: flex; flex-direction: column; gap: .6rem; }
+.title h2 { font-size: clamp(2.1rem, 9vw, 3rem); }
+.title h2 em { font-style: normal; color: var(--gold); }
+.letter { display: flex; flex-direction: column; gap: 1rem; max-width: 60ch; }
+.letter .hi { font-family: var(--display); font-size: 1.35rem; font-weight: 500; }
+
+.vouchers { display: flex; flex-direction: column; gap: 1rem; }
+.vouchers h3 { font-size: 1.5rem; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+.tab { border: 0; background: transparent; border-radius: 999px; padding: .6rem 1rem; font-weight: 600; color: var(--mute); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--snow); color: var(--night); }
+.list { display: flex; flex-direction: column; gap: .75rem; }
+.card { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 6px; background: rgba(23,39,64,.72); position: relative; }
+.card .txt { flex: 1 1 12rem; min-width: 0; }
+.card h4 { margin: 0 0 .2rem; font-family: var(--display); font-size: 1.15rem; line-height: 1.2; }
+.card p { color: var(--mute); font-size: .95rem; line-height: 1.45; }
+.btn { border: 0; background: var(--gold); color: #1d1606; font-weight: 600; border-radius: 999px; padding: .6rem 1.2rem; cursor: pointer; flex: 0 0 auto; }
+.btn:active { transform: scale(.97); }
+.card.done { border-style: dashed; }
+.card.done h4, .card.done p { opacity: .55; }
+.card.done .btn { background: transparent; color: var(--mute); border: 1px solid var(--line); font-weight: 500; font-size: .85rem; padding: .4rem .9rem; }
+.stamp { flex: 1 1 100%; color: var(--gold); font-weight: 600; font-size: .9rem; letter-spacing: .04em; text-transform: uppercase; }
+.hug { border: 1px dashed var(--gold); border-radius: 6px; padding: 1.25rem 1.1rem; display: flex; flex-direction: column; gap: .3rem; }
+.hug h3 { font-size: 1.35rem; }
+.hug p { color: var(--mute); }
+.sign { font-family: var(--display); font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.15; }
+.again { align-self: flex-start; background: none; border: 0; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .25rem 0; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) {
+  .gift:not(.open) .lid, .reveal.in > * { animation: none; }
+  .lid, .glow, .gate { transition-duration: .01s; transition-delay: 0s; }
+}
+</style>
+
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="wrap">
+  <section class="gate" id="gate">
+    <p class="eyebrow">Heiligabend 2026</p>
+    <h1>Für Papa</h1>
+    <button class="gift" id="gift" type="button" aria-label="Geschenk öffnen">
+      <span class="glow"></span>
+      <span class="box"></span>
+      <span class="lid"><span class="bow"></span></span>
+    </button>
+    <p class="hint">Tipp aufs Geschenk</p>
+  </section>
+
+  <section class="reveal" id="reveal" hidden>
+    <div class="title">
+      <p class="eyebrow">Heiligabend 2026</p>
+      <h2>Frohe Weihnachten, <em>Papa</em></h2>
+    </div>
+
+    <div class="letter">
+      <p class="hi">Papa,</p>
+      <p>diese Seite habe ich selbst gebaut, weil ich dir dieses Jahr etwas schenken wollte, das es nirgends zu kaufen gibt.</p>
+      <p>Danke, dass du mich unterstützt und mir Raum für meine Sachen lässt, auch wenn nachts noch der Rechner läuft. Ohne dich ginge vieles davon gar nicht.</p>
+      <p>Darunter findest du Gutscheine. Jeder gilt einmal, und ich halte mich dran.</p>
+    </div>
+
+    <div class="vouchers">
+      <h3>Deine Gutscheine</h3>
+      <div class="list" id="list"></div>
+    </div>
+
+    <div class="hug">
+      <h3>Eine Umarmung</h3>
+      <p>Gilt jederzeit, so oft du willst, ohne Ablaufdatum.</p>
+    </div>
+
+    <p class="sign">Ich hab dich lieb.</p>
+    <button class="again" id="again" type="button">Geschenk nochmal zuschließen</button>
+  </section>
+</main>
+
+<script>
+(function () {
+  var VOUCHERS = {
+    mama: [
+      { id: 'm1', t: 'Ein Abend, an dem ich koche', d: 'Ich plane, kaufe ein und koche. Du setzt dich hin.' },
+      { id: 'm7', t: 'Eine Woche Küchendienst', d: 'Eine Woche lang räume ich die Spülmaschine ein und aus, ohne dass du fragen musst.' },
+      { id: 'm3', t: 'Frühstück am Wochenende', d: 'Du sagst, was drauf soll, ich decke und mache alles fertig.' },
+      { id: 'm4', t: 'Eine Stunde nur für dich', d: 'Spaziergang oder Gespräch, mein Handy bleibt in der Tasche.' },
+      { id: 'm5', t: 'Haushalts-Joker', d: 'Eine Aufgabe deiner Wahl übernehme ich, einmal komplett.' }
+    ],
+    papa: [
+      { id: 'p1', t: 'Basketball-Abend', d: 'Eins gegen eins im Hof oder ein Spiel zusammen schauen. Du suchst aus.' },
+      { id: 'p2', t: 'Auto waschen und saugen', d: 'Außen, innen, mit Politur. Ich fang an, sobald du den Schlüssel gibst.' },
+      { id: 'p6', t: 'Garage oder Keller aufräumen', d: 'Ich helfe dir einen Nachmittag lang. Du sagst, wo wir anfangen.' },
+      { id: 'p7', t: 'Eine Runde draußen', d: 'Spaziergang oder Radtour, die Strecke bestimmst du.' },
+      { id: 'p5', t: 'Du bestimmst den Spieleabend', d: 'Brettspiel oder Konsole, du wählst und ich spiele mit.' }
+    ]
+  };
+  var KEY = 'weihnachten-2026-papa';
+  var who = 'papa';
+  var done = {};
+
+  function load() { try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function stampDate() { return new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+
+  var list = document.getElementById('list');
+  function render() {
+    list.textContent = '';
+    VOUCHERS[who].forEach(function (v) {
+      var card = document.createElement('div');
+      card.className = 'card' + (done[v.id] ? ' done' : '');
+      var txt = document.createElement('div');
+      txt.className = 'txt';
+      var h = document.createElement('h4'); h.textContent = v.t;
+      var p = document.createElement('p'); p.textContent = v.d;
+      txt.appendChild(h); txt.appendChild(p);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.id = 'btn-' + v.id;
+      b.textContent = done[v.id] ? 'Rückgängig' : 'Einlösen';
+      b.addEventListener('click', function () {
+        if (done[v.id]) { delete done[v.id]; } else { done[v.id] = stampDate(); }
+        save(); render();
+        var again = document.getElementById('btn-' + v.id);
+        if (again) again.focus();
+      });
+      card.appendChild(txt); card.appendChild(b);
+      if (done[v.id]) {
+        var s = document.createElement('p');
+        s.className = 'stamp';
+        s.textContent = 'Eingelöst am ' + done[v.id];
+        card.appendChild(s);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      who = t.getAttribute('data-who');
+      document.querySelectorAll('.tab').forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+      list.setAttribute('aria-labelledby', t.id);
+      render();
+    });
+  });
+
+  var gate = document.getElementById('gate');
+  var gift = document.getElementById('gift');
+  var reveal = document.getElementById('reveal');
+  var opening = false;
+
+  gift.addEventListener('click', function () {
+    if (opening) return;
+    opening = true;
+    gift.classList.add('open');
+    setTimeout(function () { gate.classList.add('leave'); }, 1100);
+    setTimeout(function () {
+      gate.hidden = true;
+      reveal.hidden = false;
+      reveal.classList.add('in');
+      window.scrollTo(0, 0);
+    }, 1700);
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    reveal.hidden = true;
+    reveal.classList.remove('in');
+    gate.hidden = false;
+    gate.classList.remove('leave');
+    gift.classList.remove('open');
+    opening = false;
+    window.scrollTo(0, 0);
+  });
+
+  load(); render();
+
+  /* Schneefall */
+  var cv = document.getElementById('snow');
+  var cx = cv.getContext('2d');
+  var W = 0, H = 0, flakes = [];
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mk(random) {
+    return { x: Math.random() * W, y: random ? Math.random() * H : -8, r: Math.random() * 2.2 + 0.6, v: Math.random() * 0.7 + 0.3, s: Math.random() * 6.28, a: Math.random() * 0.5 + 0.4 };
+  }
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W * H / 9000);
+    while (flakes.length < n) flakes.push(mk(true));
+    flakes.length = n;
+    if (still) draw();
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      cx.globalAlpha = f.a;
+      cx.fillStyle = '#eef3f8';
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fill();
+    }
+  }
+  function tick() {
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v; f.s += 0.012; f.x += Math.sin(f.s) * 0.4;
+      if (f.y > H + 8) { flakes[i] = mk(false); flakes[i].x = Math.random() * W; }
+      if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', size);
+  size();
+  if (!still) requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>
